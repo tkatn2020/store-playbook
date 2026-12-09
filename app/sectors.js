@@ -1,0 +1,26 @@
+export const GROUPS = {
+  sales: { name: '세일즈', color: '#2B3F80' },
+  exam: { name: '검사', color: '#4A6AA8' },
+  front: { name: '응대·수령', color: '#B5835A' },
+  as: { name: 'AS', color: '#8A4B4B' },
+  craft: { name: '제작·피팅', color: '#3F6B5C' },
+};
+
+const LIST = [
+  ['응대 세일즈', 'sales'], ['판매 세일즈', 'sales'],
+  ['시력검사', 'exam'], ['AR실', 'exam'],
+  ['프레임 응대', 'front'], ['수령', 'front'],
+  ['피팅 AS', 'as'], ['검안 AS', 'as'], ['디자인 변경 AS', 'as'], ['파손 AS', 'as'],
+  ['가공 및 검수', 'craft'], ['기본 피팅', 'craft'],
+];
+
+export const SECTORS = LIST.map(([name, groupKey], i) => ({
+  id: String(i + 1).padStart(2, '0'),
+  name,
+  groupKey,
+  group: GROUPS[groupKey].name,
+}));
+
+export function findSector(id) {
+  return SECTORS.find((s) => s.id === id);
+}

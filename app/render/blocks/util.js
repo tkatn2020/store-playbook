@@ -1,4 +1,4 @@
-import { esc } from '../../escape.js';
+import { esc } from '../../escape.js?v=202612092038';
 
 export { esc };
 

@@ -1,8 +1,10 @@
-import { SECTORS, findSector } from './sectors.js';
-import { parseHash } from './router.js';
-import { createManifestStore, loadSector, loadArticle } from './content-loader.js';
-import { renderHome } from './render/home.js';
-import { renderSector, renderArticle, renderStatus } from './render/sector.js';
+import { SECTORS, findSector } from './sectors.js?v=202612092038';
+import { parseHash } from './router.js?v=202612092038';
+import { createManifestStore, loadSector, loadArticle } from './content-loader.js?v=202612092038';
+import { renderHome } from './render/home.js?v=202612092038';
+import { APP_VERSION } from './version.js?v=202612092038';
+import { reloadTarget } from './update-check.js?v=202612092038';
+import { renderSector, renderArticle, renderStatus } from './render/sector.js?v=202612092038';
 
 const app = document.getElementById('app');
 const TITLE = '대전점 플레이북';
@@ -46,6 +48,15 @@ async function draw() {
     return;
   }
   if (token !== renderToken) return;
+  // 서버에 새 화면 코드가 올라왔으면 새 주소로 다시 열어 옛 코드가 남지 않게 한다(한 번만 시도).
+  let tried = null;
+  try { tried = sessionStorage.getItem('pb-reload'); } catch { /* 저장소를 못 쓰면 시도하지 않음 */ }
+  const target = reloadTarget(manifest.app, APP_VERSION, tried, location);
+  if (target) {
+    let saved = false;
+    try { sessionStorage.setItem('pb-reload', manifest.app); saved = true; } catch { /* 반복 방지 표시를 못 남기면 다시 열지 않는다 */ }
+    if (saved) { location.replace(target); return; }
+  }
   shownVersion = manifest.version;
   const ready = new Set(Array.isArray(manifest.ready) ? manifest.ready : []);
 

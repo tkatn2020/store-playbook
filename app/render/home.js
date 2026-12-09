@@ -1,6 +1,6 @@
-import { GROUPS } from '../sectors.js';
-import { sectorHash } from '../router.js';
-import { esc } from '../escape.js';
+import { GROUPS } from '../sectors.js?v=202612092038';
+import { sectorHash } from '../router.js?v=202612092038';
+import { esc } from '../escape.js?v=202612092038';
 
 // 로고: 사용자 허락 전에는 공식 주소를 그대로 쓴다(작업 6에서 사본으로 바꿀 수 있음).
 export const LOGO_SRC = 'assets/logo.svg';

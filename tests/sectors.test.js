@@ -5,7 +5,7 @@ import { parseHash, sectorHash } from '../app/router.js';
 
 test('섹터는 12개이고 순서가 명세와 같다', () => {
   assert.equal(SECTORS.length, 12);
-  assert.deepEqual(SECTORS.map((s) => s.name), ['응대 세일즈', '판매 세일즈', '시력검사', 'AR실', '프레임 응대', '수령', '피팅 AS', '검안 AS', '디자인 변경 AS', '파손 AS', '가공 및 검수', '기본 피팅']);
+  assert.deepEqual(SECTORS.map((s) => s.name), ['응대 세일즈', '판매 세일즈', '시력검사', 'AR실', '프레임 응대', '수령', '피팅 AS', '검안 AS', '디자인 변경 AS', '파손 AS', '가공 및 검수', '참고 자료']);
   assert.equal(SECTORS[3].id, '04');
   assert.equal(SECTORS[3].groupKey, 'exam');
 });
@@ -17,7 +17,9 @@ test('묶음 색은 전역 제약 값', () => {
 });
 
 test('findSector', () => {
-  assert.equal(findSector('12').name, '기본 피팅');
+  assert.equal(findSector('12').name, '참고 자료');
+  assert.equal(findSector('12').group, '자료');
+  assert.equal(GROUPS.ref.color, '#5C6170');
   assert.equal(findSector('13'), undefined);
 });
 

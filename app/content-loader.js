@@ -31,3 +31,8 @@ export async function loadSector(id, version, fetchFn = fetch) {
   const res = await fetchFn(`content/sectors/${id}.json?v=${encodeURIComponent(version)}`);
   return readJson(res, `섹터 ${id}`);
 }
+
+export async function loadArticle(slug, version, fetchFn = fetch) {
+  const res = await fetchFn(`content/refs/${slug}.json?v=${encodeURIComponent(version)}`);
+  return readJson(res, `글 ${slug}`);
+}

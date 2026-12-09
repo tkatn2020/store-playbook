@@ -25,6 +25,22 @@ export function renderSector(sector, content, sectors, version = '') {
     + '</article></div>';
 }
 
+const REF_ID = '12';
+
+// 참고 자료 안의 한 편짜리 글. 탭은 참고 자료가 켜진 상태로 둔다.
+export function renderArticle(article, sectors, version = '') {
+  const sector = sectors.find((s) => s.id === REF_ID);
+  const blocks = Array.isArray(article.blocks) ? article.blocks : [];
+  const meta = [article.author ? `글쓴이 ${esc(article.author)}` : '', article.updated ? esc(article.updated) : ''].filter(Boolean).join(' · ');
+  return '<div class="sector">'
+    + `<header class="top"><img class="logo logo-inv" src="${LOGO_SRC}" alt="브리즘" /><a class="back" href="${sectorHash(REF_ID)}">참고 자료 목록</a></header>`
+    + `<nav class="strip" aria-label="섹터 이동">${sectors.map((s) => tab(s, sector)).join('')}</nav>`
+    + '<article class="doc">'
+    + `<header class="dh"><span>${esc(sector.id)} · ${esc(sector.name)}</span><h1>${esc(article.title || '')}</h1>${meta ? `<p class="dh-meta">${meta}</p>` : ''}</header>`
+    + blocks.map((b) => renderBlock(b, { version })).join('')
+    + '</article></div>';
+}
+
 export function renderStatus(kind) {
   if (kind === 'error') {
     return '<div class="status"><p>내용을 불러오지 못했어요. 새로고침해 주세요.</p><a class="back" href="#/">전체 폴더</a></div>';

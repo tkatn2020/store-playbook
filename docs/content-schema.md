@@ -23,6 +23,9 @@
 | `compare` | `do[]`, `dont[]` | 「이렇게 / 이렇게는 안 돼요」 두 칸 |
 | `cautions` | `items[]` | 주의 목록 |
 | `summary` | `points[]` | 섹터 맨 아래 요약 카드 |
+| `refs` | `items[{title, summary, url, kind?, source?, points?[]}]` | 참고 자료 카드. `url` 은 `https://…`(새 창, 「원문 보기」) 또는 `#/ref/이름`(사이트 안 글, 「글 읽기」)만 |
+| `para` | `paragraphs[]` | 글 본문 문단. `**굵게**` 만 강조로 바뀐다 |
+| `image` | `src`(`images/이름.png·jpg·webp`), `alt?`, `caption?` | `content/images/` 의 사진·캡처 |
 
 ## 예시
 
@@ -46,3 +49,11 @@
 ```
 
 `body` 와 말풍선의 줄바꿈(`\n`)은 화면에서도 줄바꿈으로 보인다(단계 카드).
+
+## 참고 자료 안의 글 한 편
+
+사용자가 직접 쓴 글은 `content/refs/이름.json` 에 두고 `#/ref/이름` 으로 연다(이름은 영문 소문자·숫자·`-`). 12번 섹터의 `refs` 카드에서 이 주소로 연결한다. 남이 쓴 논문·칼럼은 원문 파일을 올리지 않고 요약과 https 링크만 쓴다.
+
+```json
+{ "title": "글 제목", "author": "조엘", "updated": "2026-12-09", "blocks": [ … ] }
+```

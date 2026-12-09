@@ -109,3 +109,29 @@
   .step-big { font-size: 64px; }
   .bub { max-width: 88%; }
 }
+
+/* refs: 참고 자료 카드 */
+.ref-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.ref-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.ref-kind { align-self: flex-start; font-size: 12px; font-weight: 700; color: #fff; background: #5C6170; border-radius: 999px; padding: 2px 10px; }
+.ref-card h3 { margin: 0; font-size: 18px; color: var(--navy); line-height: 1.4; }
+.ref-src { margin: 0; font-size: 13px; color: var(--muted); }
+.ref-sum { margin: 0; font-size: 15px; line-height: 1.7; }
+.ref-pts li { font-size: 14px; line-height: 1.6; padding-left: 14px; position: relative; }
+.ref-pts li::before { content: '·'; position: absolute; left: 2px; font-weight: 800; color: var(--tan-ink); }
+.ref-link { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+/* para: 글 본문 문단 */
+.prose { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+.prose p { margin: 0; font-size: 16px; line-height: 1.85; }
+.prose strong { color: var(--navy); background: linear-gradient(transparent 62%, #F1E2D2 62%); }
+
+/* image: 사진·캡처 */
+.pic { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.pic img { display: block; width: 100%; max-width: 760px; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.pic figcaption { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.dh-meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter .ref-card { animation: item-in .45s ease both; animation-delay: calc(.2s + var(--i) * .12s); }
+}

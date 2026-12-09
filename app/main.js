@@ -1,8 +1,8 @@
 import { SECTORS, findSector } from './sectors.js';
 import { parseHash } from './router.js';
-import { createManifestStore, loadSector } from './content-loader.js';
+import { createManifestStore, loadSector, loadArticle } from './content-loader.js';
 import { renderHome } from './render/home.js';
-import { renderSector, renderStatus } from './render/sector.js';
+import { renderSector, renderArticle, renderStatus } from './render/sector.js';
 
 const app = document.getElementById('app');
 const TITLE = '대전점 플레이북';
@@ -52,6 +52,25 @@ async function draw() {
   if (route.view === 'home') {
     document.title = TITLE;
     show(renderHome(SECTORS, ready));
+    return;
+  }
+
+  if (route.view === 'ref') {
+    show(renderStatus('loading'));
+    let article;
+    try {
+      article = await loadArticle(route.slug, manifest.version);
+    } catch (err) {
+      console.error(err);
+      if (token === renderToken) show(renderStatus('error'));
+      return;
+    }
+    if (token !== renderToken) return;
+    document.title = `${article.title || '참고 자료'} · ${TITLE}`;
+    show(renderArticle(article, SECTORS, manifest.version));
+    app.querySelector('.doc').classList.add('enter');
+    app.querySelectorAll('.step-deck').forEach((deck) => setStep(deck, 0));
+    revealCurrentTab();
     return;
   }
 

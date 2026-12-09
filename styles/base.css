@@ -66,3 +66,9 @@ img { max-width: 100%; }
   .fold { min-height: 124px; padding: 16px 14px 14px; gap: 20px; }
   .fold b { font-size: 16px; }
 }
+
+/* 동작 줄이기: 마우스를 올려도 폴더·탭이 움직이지 않게 한다 */
+@media (prefers-reduced-motion: reduce) {
+  .fold, .tb { transition: none; }
+  .fold:hover, .fold:focus-visible { transform: none; }
+}

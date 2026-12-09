@@ -42,12 +42,12 @@ export function dialogue(b) {
   return wrap('dialogue', b, `<ol class="talk">${lines}</ol>`);
 }
 
-export function diagram(b) {
+export function diagram(b, ctx = {}) {
   if (!isText(b.src) || !/^diagrams\/[\w.-]+\.svg$/.test(b.src) || !isList(b.spots)) return '';
   const spots = b.spots.filter((s) => s && isText(s.label)).map((s, i) =>
     `<li style="--i:${i}"><span class="spot-n">${esc(s.n ?? i + 1)}</span><div><b>${esc(s.label)}</b>`
     + (isText(s.body) ? `<span>${esc(s.body)}</span>` : '') + '</div></li>').join('');
   return wrap('diagram', b,
-    `<div class="dia"><figure class="dia-fig"><img src="content/${esc(b.src)}" alt="${esc(b.title || '도식')}" loading="lazy" /></figure>`
+    `<div class="dia"><figure class="dia-fig"><img src="content/${esc(b.src)}${ctx.version ? `?v=${esc(encodeURIComponent(ctx.version))}` : ''}" alt="${esc(b.title || '도식')}" loading="lazy" /></figure>`
     + `<ol class="dia-spots">${spots}</ol></div>`);
 }

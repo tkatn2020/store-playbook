@@ -1,20 +1,14 @@
 import { SECTORS, findSector } from './sectors.js';
 import { parseHash } from './router.js';
-import { loadManifest, loadSector } from './content-loader.js';
+import { createManifestStore, loadSector } from './content-loader.js';
 import { renderHome } from './render/home.js';
 import { renderSector, renderStatus } from './render/sector.js';
 
 const app = document.getElementById('app');
 const TITLE = '대전점 플레이북';
-let manifestPromise = null;
+const manifests = createManifestStore();
 let renderToken = 0;
-
-function getManifest() {
-  if (!manifestPromise) {
-    manifestPromise = loadManifest().catch((err) => { manifestPromise = null; throw err; });
-  }
-  return manifestPromise;
-}
+let shownVersion = null;
 
 function show(html) {
   app.innerHTML = html;
@@ -40,19 +34,20 @@ function setStep(deck, at) {
   deck.querySelector('[data-step-nav="next"]').disabled = i === n - 1;
 }
 
-async function render() {
+async function draw() {
   const token = ++renderToken;
   const route = parseHash(location.hash);
   let manifest;
   try {
-    manifest = await getManifest();
+    manifest = await manifests.get();
   } catch (err) {
     console.error(err);
     if (token === renderToken) show(renderStatus('error'));
     return;
   }
   if (token !== renderToken) return;
-  const ready = new Set(manifest.ready || []);
+  shownVersion = manifest.version;
+  const ready = new Set(Array.isArray(manifest.ready) ? manifest.ready : []);
 
   if (route.view === 'home') {
     document.title = TITLE;
@@ -74,7 +69,7 @@ async function render() {
     if (token !== renderToken) return;
   }
   document.title = `${sector.name} · ${TITLE}`;
-  show(renderSector(sector, content, SECTORS));
+  show(renderSector(sector, content, SECTORS, manifest.version));
   app.querySelector('.doc').classList.add('enter');
   app.querySelectorAll('.step-deck').forEach((deck) => setStep(deck, 0));
   revealCurrentTab();
@@ -85,6 +80,28 @@ app.addEventListener('click', (e) => {
   if (!btn) return;
   const deck = btn.closest('.step-deck');
   setStep(deck, Number(deck.dataset.at) + (btn.dataset.stepNav === 'next' ? 1 : -1));
+});
+
+// 그리는 도중 예외가 나도 「불러오는 중」에 멈추지 않고 안내를 보여 준다.
+async function render() {
+  const token = renderToken + 1;
+  try {
+    await draw();
+  } catch (err) {
+    console.error(err);
+    if (token === renderToken) show(renderStatus('error'));
+  }
+}
+
+// 홈 화면 앱은 새로고침 버튼이 없으므로, 다시 열 때 내용이 바뀌었으면 새로 그린다.
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible') return;
+  try {
+    const m = await manifests.get();
+    if (m.version !== shownVersion) render();
+  } catch (err) {
+    console.error(err);
+  }
 });
 
 window.addEventListener('hashchange', render);

@@ -10,9 +10,11 @@ function tab(s, current) {
     + (on ? ' aria-current="page"' : '') + `>${esc(s.name)}</a>`;
 }
 
-export function renderSector(sector, content, sectors) {
-  const body = content
-    ? (content.blocks || []).map(renderBlock).join('')
+export function renderSector(sector, content, sectors, version = '') {
+  const valid = content !== null && typeof content === 'object';
+  const blocks = valid && Array.isArray(content.blocks) ? content.blocks : [];
+  const body = valid
+    ? blocks.map((b) => renderBlock(b, { version })).join('')
     : '<div class="empty"><p>이 섹터는 내용을 <strong>준비 중</strong>입니다.</p><p>원고가 반영되면 이 자리에 채워집니다.</p></div>';
   return '<div class="sector">'
     + `<header class="top"><img class="logo logo-inv" src="${LOGO_SRC}" alt="브리즘" /><a class="back" href="#/">전체 폴더</a></header>`

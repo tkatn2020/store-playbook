@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="Pretendard, sans-serif">
+  <text x="110" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1D2D63">원시 다초점</text>
+  <text x="330" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1D2D63">근시 다초점</text>
+  <line x1="220" y1="20" x2="220" y2="240" stroke="#E6E2DA" stroke-width="2"/>
+  <!-- 원시: 볼록, 가운데 두꺼움 -->
+  <path d="M106 50 Q62 140 106 230 L114 230 Q158 140 114 50 Z" fill="#DDE3F0" stroke="#1D2D63" stroke-width="3"/>
+  <line x1="78" y1="140" x2="142" y2="140" stroke="#9A6B43" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="55" cy="140" r="12" fill="#D6A679"/><text x="55" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+  <text x="110" y="252" text-anchor="middle" font-size="13" fill="#5E6573">가운데가 두꺼움</text>
+  <!-- 근시: 오목, 가장자리 두꺼움 -->
+  <path d="M300 50 L345 50 Q320 140 345 230 L300 230 Q325 140 300 50 Z" fill="#DDE3F0" stroke="#1D2D63" stroke-width="3"/>
+  <line x1="290" y1="56" x2="355" y2="56" stroke="#9A6B43" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="290" y1="224" x2="355" y2="224" stroke="#9A6B43" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="380" cy="56" r="12" fill="#D6A679"/><text x="380" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+  <text x="330" y="252" text-anchor="middle" font-size="13" fill="#5E6573">가장자리가 두꺼움</text>
+</svg>

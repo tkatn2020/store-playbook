@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 250" font-family="Pretendard, sans-serif">
+  <defs>
+    <!-- 같은 렌즈 지도: 위 원용(보라), 아래 근용(보라), 양옆 왜곡(노랑) -->
+    <g id="lens">
+      <rect x="-70" y="-75" width="140" height="150" fill="#F6D7C7"/>
+      <path d="M-70 -75 H70 V-60 Q35 -5 0 -5 Q-35 -5 -70 -60 Z" fill="#D9B8EE"/>
+      <path d="M-14 30 Q0 22 14 30 L22 75 H-22 Z" fill="#D9B8EE"/>
+      <path d="M-70 -20 Q-35 25 -40 75 H-70 Z" fill="#F3D27A"/>
+      <path d="M70 -20 Q35 25 40 75 H70 Z" fill="#F3D27A"/>
+    </g>
+    <clipPath id="c1"><rect x="-30" y="-28" width="60" height="44" rx="12"/></clipPath>
+    <clipPath id="c2"><rect x="-38" y="-48" width="76" height="102" rx="20"/></clipPath>
+    <clipPath id="c3"><rect x="-64" y="-66" width="128" height="134" rx="30"/></clipPath>
+  </defs>
+  <g transform="translate(80 110)">
+    <use xlink:href="#lens" clip-path="url(#c1)"/>
+    <rect x="-30" y="-28" width="60" height="44" rx="12" fill="none" stroke="#A4343A" stroke-width="4"/>
+    <circle cx="0" cy="-50" r="12" fill="#D6A679"/><text x="0" y="-45" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+  </g>
+  <g transform="translate(240 110)">
+    <use xlink:href="#lens" clip-path="url(#c2)"/>
+    <rect x="-38" y="-48" width="76" height="102" rx="20" fill="none" stroke="#2F7A5F" stroke-width="4"/>
+    <circle cx="0" cy="-70" r="12" fill="#D6A679"/><text x="0" y="-65" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+  </g>
+  <g transform="translate(395 110)">
+    <use xlink:href="#lens" clip-path="url(#c3)"/>
+    <rect x="-64" y="-66" width="128" height="134" rx="30" fill="none" stroke="#A4343A" stroke-width="4"/>
+    <circle cx="0" cy="-88" r="12" fill="#D6A679"/><text x="0" y="-83" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+  </g>
+  <text x="80" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#A4343A">너무 작은 테</text>
+  <text x="240" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#2F7A5F">알맞은 테</text>
+  <text x="395" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#A4343A">너무 큰 테</text>
+  <rect x="70" y="222" width="14" height="14" fill="#D9B8EE"/><text x="90" y="234" font-size="12" fill="#5E6573">원용·근용</text>
+  <rect x="175" y="222" width="14" height="14" fill="#F6D7C7"/><text x="195" y="234" font-size="12" fill="#5E6573">누진대</text>
+  <rect x="265" y="222" width="14" height="14" fill="#F3D27A"/><text x="285" y="234" font-size="12" fill="#5E6573">왜곡 영역</text>
+</svg>

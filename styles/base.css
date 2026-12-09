@@ -39,6 +39,27 @@ img { max-width: 100%; }
   .fold { animation: fold-in .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 40ms); }
   @keyframes fold-in { from { opacity: 0; transform: translateY(20px); } }
 }
+/* ── 섹터 화면 ── */
+.sector { max-width: 1240px; margin: 0 auto; padding: 24px var(--pad-x) 56px; display: flex; flex-direction: column; gap: 18px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.back:hover { background: rgba(255,255,255,.08); }
+.strip { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-bottom: -18px; padding-top: 6px; }
+.strip::-webkit-scrollbar { display: none; }
+.tb { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px 10px 0 0; background: var(--fc); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; opacity: .6; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.tb:hover { opacity: .9; }
+.tb.on { opacity: 1; transform: none; background: var(--paper); color: var(--ink); }
+.doc { background: var(--paper); border-radius: 0 14px 14px 14px; padding: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 32px; min-height: 60vh; }
+.dh { display: flex; flex-direction: column; gap: 8px; }
+.dh span { font-size: 13px; font-weight: 600; color: var(--tan-ink); }
+.dh h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -.02em; color: var(--navy); }
+.empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--muted); gap: 4px; }
+.empty p { margin: 0; }
+.status { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #fff; text-align: center; padding: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .doc.enter { animation: doc-in .5s cubic-bezier(.2,.7,.2,1); transform-origin: top left; }
+  @keyframes doc-in { from { opacity: 0; transform: scaleY(.94) translateY(-10px); } }
+}
+
 @media (max-width: 1080px) { .folds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .folds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }

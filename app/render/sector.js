@@ -1,0 +1,31 @@
+import { GROUPS } from '../sectors.js';
+import { sectorHash } from '../router.js';
+import { esc } from '../escape.js';
+import { renderBlock } from './blocks/index.js';
+import { LOGO_SRC } from './home.js';
+
+function tab(s, current) {
+  const on = s.id === current.id;
+  return `<a class="tb${on ? ' on' : ''}" href="${sectorHash(s.id)}" style="--fc:${GROUPS[s.groupKey].color}"`
+    + (on ? ' aria-current="page"' : '') + `>${esc(s.name)}</a>`;
+}
+
+export function renderSector(sector, content, sectors) {
+  const body = content
+    ? (content.blocks || []).map(renderBlock).join('')
+    : '<div class="empty"><p>이 섹터는 내용을 <strong>준비 중</strong>입니다.</p><p>원고가 반영되면 이 자리에 채워집니다.</p></div>';
+  return '<div class="sector">'
+    + `<header class="top"><img class="logo logo-inv" src="${LOGO_SRC}" alt="브리즘" /><a class="back" href="#/">전체 폴더</a></header>`
+    + `<nav class="strip" aria-label="섹터 이동">${sectors.map((s) => tab(s, sector)).join('')}</nav>`
+    + '<article class="doc">'
+    + `<header class="dh"><span>${esc(sector.id)} · ${esc(sector.group)}</span><h1>${esc(sector.name)}</h1></header>`
+    + body
+    + '</article></div>';
+}
+
+export function renderStatus(kind) {
+  if (kind === 'error') {
+    return '<div class="status"><p>내용을 불러오지 못했어요. 새로고침해 주세요.</p><a class="back" href="#/">전체 폴더</a></div>';
+  }
+  return '<div class="status"><p>불러오는 중…</p></div>';
+}

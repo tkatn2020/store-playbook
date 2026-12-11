@@ -1,7 +1,7 @@
 // 글 JSON 에서 사이트 안에서 고칠 수 있는 글자 칸만 뽑고, 고친 값을 넣은 사본을 만든다.
 // 구조 칸(블록 종류·그림 주소·링크·카드 종류·번호·말하는 사람·날짜)은 건드리지 않는다.
 
-const SKIP = new Set(['type', 'src', 'url', 'kind', 'n', 'who', 'id', 'updated', 'ready', 'version', 'app']);
+const SKIP = new Set(['type', 'src', 'url', 'kind', 'n', 'who', 'id', 'updated', 'ready', 'version', 'app', 'parent']);
 const LONG = new Set(['paragraphs', 'body', 'summary', 'text', 'then', 'points', 'items', 'do', 'dont', 'caption']);
 
 const TYPE_NAME = {

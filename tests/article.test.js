@@ -46,3 +46,10 @@ test('글 화면: 참고 자료 탭이 켜지고, 돌아가기는 참고 자료 
   assert.ok(html.includes('href="#/sector/13">참고 자료 목록'));
   assert.ok(html.includes('<p>본문</p>'));
 });
+
+test('소분류 글은 parent 섹터의 탭과 목록 링크를 쓴다', () => {
+  const html = renderArticle({ title: '1. 전화응대 상황', parent: '14', blocks: [] }, SECTORS);
+  assert.ok(html.includes('href="#/sector/14">고객응대 멘트 목록'));
+  assert.ok(/href="#\/sector\/14"[^>]*aria-current="page"/.test(html));
+  assert.ok(html.includes('14 · 고객응대 멘트'));
+});

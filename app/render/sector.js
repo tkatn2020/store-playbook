@@ -1,8 +1,8 @@
-import { GROUPS } from '../sectors.js?v=202612111640';
-import { sectorHash } from '../router.js?v=202612111640';
-import { esc } from '../escape.js?v=202612111640';
-import { renderBlock } from './blocks/index.js?v=202612111640';
-import { LOGO_SRC } from './home.js?v=202612111640';
+import { GROUPS } from '../sectors.js?v=202612111704';
+import { sectorHash } from '../router.js?v=202612111704';
+import { esc } from '../escape.js?v=202612111704';
+import { renderBlock } from './blocks/index.js?v=202612111704';
+import { LOGO_SRC } from './home.js?v=202612111704';
 
 function tab(s, current) {
   const on = s.id === current.id;
@@ -27,13 +27,13 @@ export function renderSector(sector, content, sectors, version = '') {
 
 const REF_ID = '13';
 
-// 참고 자료 안의 한 편짜리 글. 탭은 참고 자료가 켜진 상태로 둔다.
+// 섹터 안의 한 편짜리 글(참고 자료 글, 고객응대 멘트 소분류 등). parent 가 없으면 참고 자료에 속한다.
 export function renderArticle(article, sectors, version = '') {
-  const sector = sectors.find((s) => s.id === REF_ID);
+  const sector = sectors.find((s) => s.id === article.parent) || sectors.find((s) => s.id === REF_ID);
   const blocks = Array.isArray(article.blocks) ? article.blocks : [];
   const meta = [article.author ? `글쓴이 ${esc(article.author)}` : '', article.updated ? esc(article.updated) : ''].filter(Boolean).join(' · ');
   return '<div class="sector">'
-    + `<header class="top"><img class="logo logo-inv" src="${LOGO_SRC}" alt="브리즘" /><a class="back" href="${sectorHash(REF_ID)}">참고 자료 목록</a></header>`
+    + `<header class="top"><img class="logo logo-inv" src="${LOGO_SRC}" alt="브리즘" /><a class="back" href="${sectorHash(sector.id)}">${esc(sector.name)} 목록</a></header>`
     + `<nav class="strip" aria-label="섹터 이동">${sectors.map((s) => tab(s, sector)).join('')}</nav>`
     + '<article class="doc">'
     + `<header class="dh"><span>${esc(sector.id)} · ${esc(sector.name)}</span><h1>${esc(article.title || '')}</h1>${meta ? `<p class="dh-meta">${meta}</p>` : ''}</header>`

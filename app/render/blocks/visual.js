@@ -1,5 +1,5 @@
 // 움직임이 있는 도식 블록: steps, flow, decision, dialogue, diagram
-import { esc, isText, isList, wrap } from './util.js?v=202612111640';
+import { esc, isText, isList, wrap } from './util.js?v=202612111704';
 
 export function steps(b) {
   if (!isList(b.items) || !b.items.every((s) => s && isText(s.title))) return '';

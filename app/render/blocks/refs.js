@@ -1,6 +1,6 @@
 // 참고 자료 카드: 자료마다 요약과 원문 링크. 남의 원문 파일은 올리지 않는다(공개 사이트 저작권).
-import { esc, isText, isList, wrap } from './util.js?v=202612111632';
-import { SLUG } from '../../router.js?v=202612111632';
+import { esc, isText, isList, wrap } from './util.js?v=202612111640';
+import { SLUG } from '../../router.js?v=202612111640';
 
 const SAFE_URL = /^https:\/\/[^\s"'<>]+$/;
 const isInner = (u) => u.startsWith('#/ref/') && SLUG.test(u.slice(6));

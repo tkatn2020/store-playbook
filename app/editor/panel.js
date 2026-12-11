@@ -1,9 +1,9 @@
 // 관리자 수정 창: 「✎ 수정」 단추 → 비밀번호 → (처음 한 번) GitHub 열쇠 등록 → 글자 칸 수정·미리보기·저장.
-import { esc } from '../escape.js?v=202612111632';
-import { listFields, applyEdits } from './fields.js?v=202612111632';
-import { verifyPassword, encryptToken, decryptToken } from './crypto.js?v=202612111632';
-import { readFile, putFile, nextVersion } from './github.js?v=202612111632';
-import { PASSWORD_CHECK } from './config.js?v=202612111632';
+import { esc } from '../escape.js?v=202612111640';
+import { listFields, applyEdits } from './fields.js?v=202612111640';
+import { verifyPassword, encryptToken, decryptToken } from './crypto.js?v=202612111640';
+import { readFile, putFile, nextVersion } from './github.js?v=202612111640';
+import { PASSWORD_CHECK } from './config.js?v=202612111640';
 
 const KEY_PATH = 'content/admin-key.json';
 const PW_SLOT = 'pb-admin-pw';

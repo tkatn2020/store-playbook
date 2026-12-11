@@ -1,5 +1,5 @@
 // 움직임이 거의 없는 글 위주 블록: intro, compare, cautions, summary
-import { esc, isText, isList, wrap } from './util.js?v=202612111632';
+import { esc, isText, isList, wrap } from './util.js?v=202612111640';
 
 const li = (items) => items.filter(isText).map((t, i) => `<li style="--i:${i}">${esc(t)}</li>`).join('');
 

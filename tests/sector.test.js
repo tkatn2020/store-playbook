@@ -4,9 +4,9 @@ import { SECTORS, findSector } from '../app/sectors.js';
 import { renderSector, renderStatus } from '../app/render/sector.js';
 import { loadManifest, loadSector } from '../app/content-loader.js';
 
-test('탭 줄 12개와 현재 섹터 표시', () => {
+test('탭 줄 13개와 현재 섹터 표시', () => {
   const html = renderSector(findSector('03'), null, SECTORS);
-  assert.equal((html.match(/class="tb/g) || []).length, 12);
+  assert.equal((html.match(/class="tb/g) || []).length, 13);
   assert.ok(/aria-current="page"[^>]*>시력검사/.test(html));
   assert.ok(html.includes('href="#/"'));
   assert.ok(html.includes('준비 중'));

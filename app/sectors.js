@@ -12,7 +12,7 @@ const LIST = [
   ['시력검사', 'exam'], ['AR실', 'exam'],
   ['프레임 응대', 'front'], ['수령', 'front'],
   ['피팅 AS', 'as'], ['검안 AS', 'as'], ['디자인 변경 AS', 'as'], ['파손 AS', 'as'],
-  ['가공 및 검수', 'craft'], ['참고 자료', 'ref'],
+  ['조제가공', 'craft'], ['기본 피팅', 'craft'], ['참고 자료', 'ref'],
 ];
 
 export const SECTORS = LIST.map(([name, groupKey], i) => ({

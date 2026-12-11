@@ -5,10 +5,10 @@ import { join } from 'node:path';
 import { reloadTarget } from '../app/update-check.js';
 import { stampJs, stampHtml } from '../scripts/stamp-version.mjs';
 
-const loc = { pathname: '/store-playbook/', hash: '#/sector/12' };
+const loc = { pathname: '/store-playbook/', hash: '#/sector/13' };
 
 test('reloadTarget: 서버 코드 버전이 다르면 새 주소로 한 번 다시 연다', () => {
-  assert.equal(reloadTarget('B', 'A', null, loc), '/store-playbook/?v=B#/sector/12');
+  assert.equal(reloadTarget('B', 'A', null, loc), '/store-playbook/?v=B#/sector/13');
 });
 
 test('reloadTarget: 같거나, 버전 표시가 없거나, 이미 한 번 시도했으면 그대로 둔다', () => {

@@ -1,8 +1,8 @@
-import { GROUPS } from '../sectors.js?v=202612111632';
-import { sectorHash } from '../router.js?v=202612111632';
-import { esc } from '../escape.js?v=202612111632';
-import { renderBlock } from './blocks/index.js?v=202612111632';
-import { LOGO_SRC } from './home.js?v=202612111632';
+import { GROUPS } from '../sectors.js?v=202612111640';
+import { sectorHash } from '../router.js?v=202612111640';
+import { esc } from '../escape.js?v=202612111640';
+import { renderBlock } from './blocks/index.js?v=202612111640';
+import { LOGO_SRC } from './home.js?v=202612111640';
 
 function tab(s, current) {
   const on = s.id === current.id;
@@ -25,7 +25,7 @@ export function renderSector(sector, content, sectors, version = '') {
     + '</article></div>';
 }
 
-const REF_ID = '12';
+const REF_ID = '13';
 
 // 참고 자료 안의 한 편짜리 글. 탭은 참고 자료가 켜진 상태로 둔다.
 export function renderArticle(article, sectors, version = '') {

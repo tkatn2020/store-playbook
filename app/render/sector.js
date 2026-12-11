@@ -1,8 +1,8 @@
-import { GROUPS } from '../sectors.js?v=202612092038';
-import { sectorHash } from '../router.js?v=202612092038';
-import { esc } from '../escape.js?v=202612092038';
-import { renderBlock } from './blocks/index.js?v=202612092038';
-import { LOGO_SRC } from './home.js?v=202612092038';
+import { GROUPS } from '../sectors.js?v=202612111619';
+import { sectorHash } from '../router.js?v=202612111619';
+import { esc } from '../escape.js?v=202612111619';
+import { renderBlock } from './blocks/index.js?v=202612111619';
+import { LOGO_SRC } from './home.js?v=202612111619';
 
 function tab(s, current) {
   const on = s.id === current.id;

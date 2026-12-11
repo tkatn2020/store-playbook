@@ -1,16 +1,19 @@
-import { SECTORS, findSector } from './sectors.js?v=202612092038';
-import { parseHash } from './router.js?v=202612092038';
-import { createManifestStore, loadSector, loadArticle } from './content-loader.js?v=202612092038';
-import { renderHome } from './render/home.js?v=202612092038';
-import { APP_VERSION } from './version.js?v=202612092038';
-import { reloadTarget } from './update-check.js?v=202612092038';
-import { renderSector, renderArticle, renderStatus } from './render/sector.js?v=202612092038';
+import { SECTORS, findSector } from './sectors.js?v=202612111619';
+import { parseHash } from './router.js?v=202612111619';
+import { createManifestStore, loadSector, loadArticle } from './content-loader.js?v=202612111619';
+import { renderHome } from './render/home.js?v=202612111619';
+import { APP_VERSION } from './version.js?v=202612111619';
+import { reloadTarget } from './update-check.js?v=202612111619';
+import { renderSector, renderArticle, renderStatus } from './render/sector.js?v=202612111619';
+import { mountEditor } from './editor/panel.js?v=202612111619';
 
 const app = document.getElementById('app');
 const TITLE = '대전점 플레이북';
 const manifests = createManifestStore();
 let renderToken = 0;
 let shownVersion = null;
+// 관리자 수정 창에 넘길 지금 화면의 글: { path, doc, label, paint(doc) }
+let current = null;
 
 function show(html) {
   app.innerHTML = html;
@@ -39,6 +42,7 @@ function setStep(deck, at) {
 async function draw() {
   const token = ++renderToken;
   const route = parseHash(location.hash);
+  current = null;
   let manifest;
   try {
     manifest = await manifests.get();
@@ -78,10 +82,14 @@ async function draw() {
     }
     if (token !== renderToken) return;
     document.title = `${article.title || '참고 자료'} · ${TITLE}`;
-    show(renderArticle(article, SECTORS, manifest.version));
+    const paintArticle = (doc) => {
+      show(renderArticle(doc, SECTORS, manifest.version));
+      app.querySelectorAll('.step-deck').forEach((deck) => setStep(deck, 0));
+      revealCurrentTab();
+    };
+    paintArticle(article);
     app.querySelector('.doc').classList.add('enter');
-    app.querySelectorAll('.step-deck').forEach((deck) => setStep(deck, 0));
-    revealCurrentTab();
+    current = { path: `content/refs/${route.slug}.json`, doc: article, label: article.title || '글', paint: paintArticle };
     return;
   }
 
@@ -99,10 +107,14 @@ async function draw() {
     if (token !== renderToken) return;
   }
   document.title = `${sector.name} · ${TITLE}`;
-  show(renderSector(sector, content, SECTORS, manifest.version));
+  const paintSector = (doc) => {
+    show(renderSector(sector, doc, SECTORS, manifest.version));
+    app.querySelectorAll('.step-deck').forEach((deck) => setStep(deck, 0));
+    revealCurrentTab();
+  };
+  paintSector(content);
   app.querySelector('.doc').classList.add('enter');
-  app.querySelectorAll('.step-deck').forEach((deck) => setStep(deck, 0));
-  revealCurrentTab();
+  if (content) current = { path: `content/sectors/${sector.id}.json`, doc: content, label: sector.name, paint: paintSector };
 }
 
 app.addEventListener('click', (e) => {
@@ -132,6 +144,13 @@ document.addEventListener('visibilitychange', async () => {
   } catch (err) {
     console.error(err);
   }
+});
+
+mountEditor({
+  getCurrent: () => current,
+  preview: (doc) => { if (current) current.paint(doc); },
+  restore: () => { manifests.invalidate(); render(); },
+  onSaved: (path, doc) => { if (current && current.path === path) current.doc = doc; },
 });
 
 window.addEventListener('hashchange', render);

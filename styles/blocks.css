@@ -135,3 +135,35 @@
 @media (prefers-reduced-motion: no-preference) {
   .enter .ref-card { animation: item-in .45s ease both; animation-delay: calc(.2s + var(--i) * .12s); }
 }
+
+/* 관리자 수정 창 */
+.ed-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; min-height: 44px; padding: 0 16px; border: 1px solid rgba(29,45,99,.18); border-radius: 22px; background: rgba(255,255,255,.92); color: #1D2D63; font: 700 13px Pretendard, sans-serif; box-shadow: 0 4px 14px rgba(20,30,70,.18); cursor: pointer; opacity: .75; }
+.ed-fab:hover, .ed-fab:focus-visible { opacity: 1; }
+body.ed-open .ed-fab { display: none; }
+.ed-layer { position: fixed; inset: 0; z-index: 50; background: rgba(15,22,50,.55); display: flex; align-items: flex-end; justify-content: center; }
+.ed-layer[hidden] { display: none; }
+.ed-box { width: min(640px, 100%); max-height: 92vh; overflow: auto; background: #FBF9F5; border-radius: 18px 18px 0 0; padding: 20px 18px 0; font-family: Pretendard, sans-serif; color: #1D2D63; }
+@media (min-width: 700px) { .ed-layer { align-items: center; } .ed-box { border-radius: 18px; } }
+.ed-box h2 { margin: 0 0 6px; font-size: 18px; }
+.ed-help { margin: 0 0 14px; font-size: 13px; color: #5E6573; line-height: 1.6; }
+.ed-group { margin: 18px 0 6px; font-size: 14px; color: #9A6B43; border-top: 1px solid #E6E2DA; padding-top: 12px; }
+.ed-row { display: block; margin: 0 0 10px; }
+.ed-row > span { display: block; font-size: 12px; color: #5E6573; margin-bottom: 4px; }
+.ed-in { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D5D0C6; border-radius: 10px; background: #fff; font: 15px/1.6 Pretendard, sans-serif; color: #1F2433; resize: vertical; }
+.ed-in:focus { outline: 2px solid #1D2D63; outline-offset: 1px; }
+.ed-msg { min-height: 20px; margin: 8px 0 0; font-size: 13px; color: #2F7A5F; }
+.ed-msg.bad { color: #A4343A; }
+.ed-btns { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); }
+.ed-sticky { position: sticky; bottom: 0; background: #FBF9F5; border-top: 1px solid #E6E2DA; margin-top: 8px; }
+.ed-btns button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #1D2D63; color: #fff; font: 700 14px Pretendard, sans-serif; cursor: pointer; }
+.ed-btns button.ed-ghost { background: #EDEAE3; color: #1D2D63; }
+.ed-btns button:disabled { opacity: .5; cursor: wait; }
+.ed-peek-only { display: none; }
+/* 미리보기 중에는 수정 창을 아래 막대로 줄여 화면이 보이게 한다 */
+.ed-layer.ed-peek { background: transparent; pointer-events: none; }
+.ed-layer.ed-peek .ed-box { pointer-events: auto; max-height: none; padding-top: 0; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 20px rgba(20,30,70,.2); }
+.ed-layer.ed-peek .ed-box > :not(.ed-btns):not(.ed-msg) { display: none; }
+.ed-layer.ed-peek .ed-msg { padding-top: 10px; }
+.ed-layer.ed-peek .ed-peek-only { display: inline-block; }
+.ed-layer.ed-peek [data-ed-act="preview"] { display: none; }
+@media (min-width: 700px) { .ed-layer.ed-peek { align-items: flex-end; } }

@@ -1,9 +1,9 @@
 // 관리자 수정 창: 「✎ 수정」 단추 → 비밀번호 → (처음 한 번) GitHub 열쇠 등록 → 글자 칸 수정·미리보기·저장.
-import { esc } from '../escape.js?v=202612111619';
-import { listFields, applyEdits } from './fields.js?v=202612111619';
-import { verifyPassword, encryptToken, decryptToken } from './crypto.js?v=202612111619';
-import { readFile, putFile, nextVersion } from './github.js?v=202612111619';
-import { PASSWORD_CHECK } from './config.js?v=202612111619';
+import { esc } from '../escape.js?v=202612111632';
+import { listFields, applyEdits } from './fields.js?v=202612111632';
+import { verifyPassword, encryptToken, decryptToken } from './crypto.js?v=202612111632';
+import { readFile, putFile, nextVersion } from './github.js?v=202612111632';
+import { PASSWORD_CHECK } from './config.js?v=202612111632';
 
 const KEY_PATH = 'content/admin-key.json';
 const PW_SLOT = 'pb-admin-pw';
@@ -83,10 +83,10 @@ export function mountEditor({ getCurrent, preview, restore, onSaved }) {
     open(`<h2>${esc(cur.label)} 고치기</h2>`
       + '<p class="ed-help">글자만 고칠 수 있습니다. <b>**굵게**</b> 표시는 문단에서만 굵은 글씨가 됩니다.</p>'
       + `<div class="ed-fields">${rows}</div>`
-      + '<p class="ed-msg" role="status"></p>'
-      + '<div class="ed-btns ed-sticky"><button type="button" class="ed-ghost" data-ed-act="cancel">닫기</button>'
+      + '<div class="ed-sticky"><p class="ed-msg" role="status"></p>'
+      + '<div class="ed-btns"><button type="button" class="ed-ghost" data-ed-act="cancel">닫기</button>'
       + '<button type="button" class="ed-ghost ed-peek-only" data-ed-act="unpeek">계속 고치기</button>'
-      + '<button type="button" class="ed-ghost" data-ed-act="preview">미리보기</button><button type="button" data-ed-act="save">저장</button></div>');
+      + '<button type="button" class="ed-ghost" data-ed-act="preview">미리보기</button><button type="button" data-ed-act="save">저장</button></div></div>');
   }
 
   function edited() {

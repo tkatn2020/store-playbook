@@ -1,7 +1,7 @@
-import { intro, compare, cautions, summary } from './simple.js?v=202612111619';
-import { steps, flow, decision, dialogue, diagram } from './visual.js?v=202612111619';
-import { refs } from './refs.js?v=202612111619';
-import { para, image } from './article.js?v=202612111619';
+import { intro, compare, cautions, summary } from './simple.js?v=202612111632';
+import { steps, flow, decision, dialogue, diagram } from './visual.js?v=202612111632';
+import { refs } from './refs.js?v=202612111632';
+import { para, image } from './article.js?v=202612111632';
 
 const RENDERERS = { intro, steps, flow, decision, dialogue, diagram, compare, cautions, summary, refs, para, image };
 

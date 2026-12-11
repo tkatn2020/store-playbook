@@ -1,11 +1,11 @@
-import { SECTORS, findSector } from './sectors.js?v=202612111619';
-import { parseHash } from './router.js?v=202612111619';
-import { createManifestStore, loadSector, loadArticle } from './content-loader.js?v=202612111619';
-import { renderHome } from './render/home.js?v=202612111619';
-import { APP_VERSION } from './version.js?v=202612111619';
-import { reloadTarget } from './update-check.js?v=202612111619';
-import { renderSector, renderArticle, renderStatus } from './render/sector.js?v=202612111619';
-import { mountEditor } from './editor/panel.js?v=202612111619';
+import { SECTORS, findSector } from './sectors.js?v=202612111632';
+import { parseHash } from './router.js?v=202612111632';
+import { createManifestStore, loadSector, loadArticle } from './content-loader.js?v=202612111632';
+import { renderHome } from './render/home.js?v=202612111632';
+import { APP_VERSION } from './version.js?v=202612111632';
+import { reloadTarget } from './update-check.js?v=202612111632';
+import { renderSector, renderArticle, renderStatus } from './render/sector.js?v=202612111632';
+import { mountEditor } from './editor/panel.js?v=202612111632';
 
 const app = document.getElementById('app');
 const TITLE = '대전점 플레이북';

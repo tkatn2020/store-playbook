@@ -10,11 +10,26 @@
       "type": "flow",
       "title": "출근하면 이 순서로",
       "items": [
-        { "label": "청소", "note": "가장 먼저" },
-        { "label": "수령 대기 확인", "note": "전날 변경 건" },
-        { "label": "행낭 확인", "note": "상태 변경·타 지점" },
-        { "label": "당일 수령 포장", "note": "예약창 확인" },
-        { "label": "맞춤 담당 입력", "note": "스스로" }
+        {
+          "label": "청소",
+          "note": "가장 먼저"
+        },
+        {
+          "label": "수령 대기 확인",
+          "note": "전날 변경 건"
+        },
+        {
+          "label": "행낭 확인",
+          "note": "상태 변경·타 지점"
+        },
+        {
+          "label": "당일 수령 포장",
+          "note": "예약창 확인"
+        },
+        {
+          "label": "맞춤 담당 입력",
+          "note": "스스로"
+        }
       ]
     },
     {
@@ -81,7 +96,7 @@
         "**PD 측정:** AR실에서 설명을 마치고 포롭터 검사를 할 때는 반드시 PD미터로 PD를 잽니다. 핏샷의 정확도를 높이는 과정입니다. 연구에서도 자로 잰 PD는 PD미터보다 크게, 휴대폰 앱으로 잰 PD는 더 작게 나오는 경향이 있었습니다.",
         "**TR 테 착용:** 고객에게 TR 테를 씌울 때는 수평과 다리 길이를 꼭 맞추고, 고객에게 직접 걸어 보시라고 권합니다.",
         "**고객 관리:** 서포터앱을 꾸준히 확인해 본인이 판매한 건에 빠진 것이 없도록 본인의 고객을 관리합니다.",
-        "**수습 기간:** 수습 기간에는 디지털 피팅을 상급자에게 확인받습니다. 수습 기간은 경력자 1개월, 신입 3개월이며, 수습이 끝나면 더 이상 확인받지 않습니다."
+        "**수습 기간:** 수습 기간에는 디지털 피팅을 상급자에게 확인받습니다. 수습 기간은 경력자 1개월, 신입 3개월이며, 수습이 끝나면 더 이상 확인받지 않습니다. 루비와 베리는 이 기간이 종료되었으므로, 디지털 피팅 검수를 진행하지 않습니다."
       ]
     },
     {
@@ -89,8 +104,14 @@
       "title": "템플 추천 기준",
       "question": "고객의 도수와 테 크기는?",
       "branches": [
-        { "when": "합도수가 -2.00D보다 약한 저도수", "then": "티탄 또는 팁티탄을 추천합니다." },
-        { "when": "큰 사이즈 테, 또는 중도 근시 이상", "then": "팁티탄을 권합니다. 먼저 티탄을 보여 드린 뒤, 자연스럽게 팁티탄 컬러를 고르시도록 안내합니다." }
+        {
+          "when": "합도수가 -2.00D보다 약한 저도수",
+          "then": "티탄 또는 팁티탄을 추천합니다."
+        },
+        {
+          "when": "큰 사이즈 테, 또는 중도 근시 이상",
+          "then": "팁티탄을 권합니다. 먼저 티탄을 보여 드린 뒤, 자연스럽게 팁티탄 컬러를 고르시도록 안내합니다."
+        }
       ]
     },
     {
@@ -98,9 +119,18 @@
       "title": "코패드 추천 기준",
       "question": "고객의 코 높이는?",
       "branches": [
-        { "when": "코가 낮다", "then": "원형 또는 웨지형을 추천합니다." },
-        { "when": "코가 높다", "then": "웨지형 또는 구름형을 추천합니다." },
-        { "when": "코가 매우 높다", "then": "구름형을 추천합니다." }
+        {
+          "when": "코가 낮다",
+          "then": "원형 또는 웨지형을 추천합니다."
+        },
+        {
+          "when": "코가 높다",
+          "then": "웨지형 또는 구름형을 추천합니다."
+        },
+        {
+          "when": "코가 매우 높다",
+          "then": "구름형을 추천합니다."
+        }
       ]
     },
     {
@@ -188,14 +218,62 @@
       "type": "refs",
       "title": "참고한 연구와 책",
       "items": [
-        { "kind": "논문", "title": "What are the causes of non-tolerance to new spectacles and how can they be avoided?", "source": "Beesley·Davey·Elliott, Ophthalmic and Physiological Optics, 2022", "summary": "새 안경 부적응으로 다시 온 경우를 분석했더니, 도수 문제 가운데 난시 변경이 가장 큰 원인(38%)이었습니다. 나이 든 고객의 사난시 변경은 신중하게 하라고 권합니다.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9303957/" },
-        { "kind": "논문", "title": "Psychological Safety and Learning Behavior in Work Teams", "source": "A. Edmondson, Administrative Science Quarterly, 1999", "summary": "실수를 말하고 질문해도 괜찮다고 느끼는 팀일수록 더 많이 배우고 성과도 좋았습니다.", "url": "https://doi.org/10.2307/2666999" },
-        { "kind": "논문", "title": "Many Hands Make Light the Work: The Causes and Consequences of Social Loafing", "source": "Latané·Williams·Harkins, Journal of Personality and Social Psychology, 1979", "summary": "여럿이 함께 일하고 각자의 몫이 드러나지 않으면, 혼자 할 때보다 노력을 덜 하게 됩니다(사회적 태만).", "url": "https://doi.org/10.1037/0022-3514.37.6.822" },
-        { "kind": "논문", "title": "A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population", "source": "Haynes 외, New England Journal of Medicine, 2009", "summary": "19개 항목의 체크리스트를 쓰자 사망률은 1.5%에서 0.8%로, 합병증은 11.0%에서 7.0%로 줄었습니다.", "url": "https://doi.org/10.1056/NEJMsa0810119" },
-        { "kind": "논문", "title": "Servicescapes: The Impact of Physical Surroundings on Customers and Employees", "source": "M. J. Bitner, Journal of Marketing, 1992", "summary": "매장의 청결함과 공간 같은 물리적 환경이 고객의 평가와 직원의 행동에 함께 영향을 줍니다.", "url": "https://doi.org/10.2307/1252042" },
-        { "kind": "논문", "title": "A Comparative Analysis of Interpupillary Distance Measurement Techniques Evaluation in Modern Times: From Rulers to Apps", "source": "Jung·Chu, Clinical Optometry, 2024", "summary": "PD미터를 기준으로 비교했더니, 자로 잰 PD는 더 크게, 휴대폰 앱으로 잰 PD는 더 작게 나왔습니다.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11654209/" },
-        { "kind": "논문", "title": "The Role of Deliberate Practice in the Acquisition of Expert Performance", "source": "Ericsson·Krampe·Tesch-Römer, Psychological Review, 1993", "summary": "전문가의 실력은 약점을 골라 피드백을 받으며 일부러 연습한 시간과 깊이 관련되어 있습니다.", "url": "https://doi.org/10.1037/0033-295X.100.3.363" },
-        { "kind": "논문", "title": "The role of deliberate practice in expert performance: revisiting Ericsson, Krampe & Tesch-Römer (1993)", "source": "Macnamara·Maitra, Royal Society Open Science, 2019", "summary": "같은 연구를 다시 해 보니 의도적 연습의 효과는 있었지만 처음 알려진 것보다 작았습니다.", "url": "https://doi.org/10.1098/rsos.190327" }
+        {
+          "kind": "논문",
+          "title": "What are the causes of non-tolerance to new spectacles and how can they be avoided?",
+          "source": "Beesley·Davey·Elliott, Ophthalmic and Physiological Optics, 2022",
+          "summary": "새 안경 부적응으로 다시 온 경우를 분석했더니, 도수 문제 가운데 난시 변경이 가장 큰 원인(38%)이었습니다. 나이 든 고객의 사난시 변경은 신중하게 하라고 권합니다.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9303957/"
+        },
+        {
+          "kind": "논문",
+          "title": "Psychological Safety and Learning Behavior in Work Teams",
+          "source": "A. Edmondson, Administrative Science Quarterly, 1999",
+          "summary": "실수를 말하고 질문해도 괜찮다고 느끼는 팀일수록 더 많이 배우고 성과도 좋았습니다.",
+          "url": "https://doi.org/10.2307/2666999"
+        },
+        {
+          "kind": "논문",
+          "title": "Many Hands Make Light the Work: The Causes and Consequences of Social Loafing",
+          "source": "Latané·Williams·Harkins, Journal of Personality and Social Psychology, 1979",
+          "summary": "여럿이 함께 일하고 각자의 몫이 드러나지 않으면, 혼자 할 때보다 노력을 덜 하게 됩니다(사회적 태만).",
+          "url": "https://doi.org/10.1037/0022-3514.37.6.822"
+        },
+        {
+          "kind": "논문",
+          "title": "A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population",
+          "source": "Haynes 외, New England Journal of Medicine, 2009",
+          "summary": "19개 항목의 체크리스트를 쓰자 사망률은 1.5%에서 0.8%로, 합병증은 11.0%에서 7.0%로 줄었습니다.",
+          "url": "https://doi.org/10.1056/NEJMsa0810119"
+        },
+        {
+          "kind": "논문",
+          "title": "Servicescapes: The Impact of Physical Surroundings on Customers and Employees",
+          "source": "M. J. Bitner, Journal of Marketing, 1992",
+          "summary": "매장의 청결함과 공간 같은 물리적 환경이 고객의 평가와 직원의 행동에 함께 영향을 줍니다.",
+          "url": "https://doi.org/10.2307/1252042"
+        },
+        {
+          "kind": "논문",
+          "title": "A Comparative Analysis of Interpupillary Distance Measurement Techniques Evaluation in Modern Times: From Rulers to Apps",
+          "source": "Jung·Chu, Clinical Optometry, 2024",
+          "summary": "PD미터를 기준으로 비교했더니, 자로 잰 PD는 더 크게, 휴대폰 앱으로 잰 PD는 더 작게 나왔습니다.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11654209/"
+        },
+        {
+          "kind": "논문",
+          "title": "The Role of Deliberate Practice in the Acquisition of Expert Performance",
+          "source": "Ericsson·Krampe·Tesch-Römer, Psychological Review, 1993",
+          "summary": "전문가의 실력은 약점을 골라 피드백을 받으며 일부러 연습한 시간과 깊이 관련되어 있습니다.",
+          "url": "https://doi.org/10.1037/0033-295X.100.3.363"
+        },
+        {
+          "kind": "논문",
+          "title": "The role of deliberate practice in expert performance: revisiting Ericsson, Krampe & Tesch-Römer (1993)",
+          "source": "Macnamara·Maitra, Royal Society Open Science, 2019",
+          "summary": "같은 연구를 다시 해 보니 의도적 연습의 효과는 있었지만 처음 알려진 것보다 작았습니다.",
+          "url": "https://doi.org/10.1098/rsos.190327"
+        }
       ]
     }
   ]

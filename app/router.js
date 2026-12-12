@@ -1,4 +1,4 @@
-import { findSector } from './sectors.js?v=202612111704';
+import { findSector } from './sectors.js?v=202612122107';
 
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

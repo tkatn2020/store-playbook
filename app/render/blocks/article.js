@@ -1,5 +1,5 @@
 // 한 편짜리 글에 쓰는 블록: para(문단), image(사진·캡처)
-import { esc, isText, isList, wrap } from './util.js?v=202612111704';
+import { esc, isText, isList, wrap } from './util.js?v=202612122107';
 
 // 글자를 먼저 바꾼 뒤 **굵게** 만 strong 으로 되살린다.
 const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');

@@ -1,8 +1,8 @@
-import { GROUPS } from '../sectors.js?v=202612111704';
-import { sectorHash } from '../router.js?v=202612111704';
-import { esc } from '../escape.js?v=202612111704';
-import { renderBlock } from './blocks/index.js?v=202612111704';
-import { LOGO_SRC } from './home.js?v=202612111704';
+import { GROUPS } from '../sectors.js?v=202612122107';
+import { sectorHash } from '../router.js?v=202612122107';
+import { esc } from '../escape.js?v=202612122107';
+import { renderBlock } from './blocks/index.js?v=202612122107';
+import { LOGO_SRC } from './home.js?v=202612122107';
 
 function tab(s, current) {
   const on = s.id === current.id;
@@ -25,7 +25,7 @@ export function renderSector(sector, content, sectors, version = '') {
     + '</article></div>';
 }
 
-const REF_ID = '13';
+const REF_ID = '14';
 
 // 섹터 안의 한 편짜리 글(참고 자료 글, 고객응대 멘트 소분류 등). parent 가 없으면 참고 자료에 속한다.
 export function renderArticle(article, sectors, version = '') {

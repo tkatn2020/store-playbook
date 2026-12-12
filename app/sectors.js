@@ -1,4 +1,5 @@
 export const GROUPS = {
+  manual: { name: '필수', color: '#8A6A2E' },
   sales: { name: '세일즈', color: '#2B3F80' },
   exam: { name: '검사', color: '#4A6AA8' },
   front: { name: '응대·수령', color: '#B5835A' },
@@ -9,6 +10,7 @@ export const GROUPS = {
 };
 
 const LIST = [
+  ['매장 업무 매뉴얼', 'manual'],
   ['응대 세일즈', 'sales'], ['판매 세일즈', 'sales'],
   ['시력검사', 'exam'], ['AR실', 'exam'],
   ['프레임 응대', 'front'], ['수령', 'front'],

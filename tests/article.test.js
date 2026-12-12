@@ -40,16 +40,16 @@ test('image: images/ 아래 그림만, 설명과 버전이 붙는다', () => {
 
 test('글 화면: 참고 자료 탭이 켜지고, 돌아가기는 참고 자료 목록', () => {
   const html = renderArticle({ title: '누진 <기준>', author: '조엘', blocks: [{ type: 'para', paragraphs: ['본문'] }] }, SECTORS, 'v1');
-  assert.ok(html.includes('href="#/sector/13" style="--fc:#5C6170" aria-current="page"'));
+  assert.ok(html.includes('href="#/sector/14" style="--fc:#5C6170" aria-current="page"'));
   assert.ok(html.includes('<h1>누진 &lt;기준&gt;</h1>'));
   assert.ok(html.includes('글쓴이 조엘'));
-  assert.ok(html.includes('href="#/sector/13">참고 자료 목록'));
+  assert.ok(html.includes('href="#/sector/14">참고 자료 목록'));
   assert.ok(html.includes('<p>본문</p>'));
 });
 
 test('소분류 글은 parent 섹터의 탭과 목록 링크를 쓴다', () => {
-  const html = renderArticle({ title: '1. 전화응대 상황', parent: '14', blocks: [] }, SECTORS);
-  assert.ok(html.includes('href="#/sector/14">고객응대 멘트 목록'));
-  assert.ok(/href="#\/sector\/14"[^>]*aria-current="page"/.test(html));
-  assert.ok(html.includes('14 · 고객응대 멘트'));
+  const html = renderArticle({ title: '1. 전화응대 상황', parent: '15', blocks: [] }, SECTORS);
+  assert.ok(html.includes('href="#/sector/15">고객응대 멘트 목록'));
+  assert.ok(/href="#\/sector\/15"[^>]*aria-current="page"/.test(html));
+  assert.ok(html.includes('15 · 고객응대 멘트'));
 });
